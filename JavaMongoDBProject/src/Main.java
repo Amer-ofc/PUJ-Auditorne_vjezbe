@@ -11,16 +11,28 @@ public class Main {
         StudentDAO studentDAO = new StudentDAO(database);
 
         //CREATE
+       /*
         studentDAO.dodajStudenta(
                 "Adnan",
                 "Mujic",
                 2,
                 "IT i racunarstvo"
         );
-
+*/
         //READ
         System.out.println("\\n -- SVI STUDENTI ---");
         studentDAO.prikaziSveStudente();
+String idStudenta="6aff455f66af767dea6689fd";
+studentDAO.prikaziStudenta(idStudenta);
+
+studentDAO.azurirajStudenta(
+        idStudenta,
+        "Amer",
+        "Bosnjakovic",
+        3
+);
+
+studentDAO.obrisiStudenta(idStudenta);
 
         MongoDBConnection.disconnect();
     }
