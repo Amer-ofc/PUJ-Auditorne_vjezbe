@@ -9,7 +9,7 @@ import org.bson.Document;
 public class TransactionManager {
     private final MongoCollection<Document> collection;
     public TransactionManager() {
-        MongoDatabase db = MongoDBConnetcion.getDatabase();
+        MongoDatabase db = MongoDBConnection.getDatabase();
         collection = db.getCollection("transactions");
     }
     // snimi transakciju u bazi podataka
