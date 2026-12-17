@@ -1,24 +1,28 @@
 package edu;
-import com.mongodb.client.MongoClient;
-import com.mongodb.client.MongoDatabase;
-import org.bson.Document;
+import edu.model.User;
+import edu.service.UserService;
 
 public class App {
 
     public static void main(String[] args) {
-        MongoDatabase db= MongoDBConnection.getDatabase();
+            MongoDBConnection.getDatabase().getCollection("users").drop();
+            UserService userService = new UserService();
+            userService.register("admin", "admin123", "Admin", true);
 
-        db.getCollection("test").insertOne(new Document("Poruka","Veza radi"));
-        long broj = db.getCollection("test").countDocuments();
-        System.out.println("Dokumenata u kolekciji 'test' "+ broj);
-
-        String hash = PasswordUtil.hashPassword("1234");
-        System.out.println("Hash:" + hash);
-        System.out.println("Tacna lozinka "+ PasswordUtil.checkPassword("1234",hash));
-        System.out.println("Netacna lozinka: "+ PasswordUtil.checkPassword("4321",hash));
-
-
-        db.getCollection("test").drop();
-        MongoDBConnection.closeConnection();
-    }
+            userService.register("detektiv", "detektiv123", "Detective", false);
+            userService.register("admin", "nesto", "Admin", true);
+            System.out.println();
+            System.out.println("Prijava admin/admin123 -> " + userService.login("admin",
+                    "admin123"));
+            System.out.println("Prijava admin/pogresna -> " + userService.login("admin",
+                    "pogresna"));
+            System.out.println("Prijava detektiv/detektiv123 -> " +
+                    userService.login("detektiv", "detektiv123"));
+            System.out.println();
+            System.out.println("Svi korisnici u bazi:");
+            for (User u : userService.getAllUsers()) {
+                System.out.println(" " + u);
+            }
+            MongoDBConnection.closeConnection();
+}
 }

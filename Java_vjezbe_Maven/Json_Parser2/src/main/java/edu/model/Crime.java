@@ -4,7 +4,7 @@ import org.bson.types.ObjectId;
 public class Crime {
 @BsonId
     private ObjectId id;
-    private String crimeID;
+    private String crimeId;
     private String title;
     private CrimeType type;
     private String location;
@@ -14,9 +14,9 @@ public class Crime {
     private Integer yCoordinate;
 
     public Crime (){};
-    public Crime (String crimeID,String title,CrimeType type, String location,
+    public Crime (String crimeId,String title,CrimeType type, String location,
                   String date,String status,Integer xCoordinate,Integer yCoordinate){
-        this.crimeID=crimeID;
+        this.crimeId=crimeId;
         this.title=title;
         this.type=type;
         this.location=location;
@@ -29,8 +29,8 @@ public class Crime {
 
     public ObjectId getId() {return id;}
     public void setId(ObjectId id) {this.id = id;}
-    public String getCrimeID() {return crimeID;}
-    public void setCrimeID(String crimeID){this.crimeID=crimeID;}
+    public String getCrimeId() {return crimeId;}
+    public void setCrimeId(String crimeId){this.crimeId=crimeId;}
     public String getTitle() {return title;}
     public void setTitle(String title) {this.title=title;}
     public CrimeType getType() {return type;}
@@ -49,7 +49,7 @@ public class Crime {
 
     @Override
     public String toString() {
-        return "Crime{" + "id=" + id + ", crimeID='" + crimeID + '\'' + ", title='" + title + '\'' +
+        return "Crime{" + "id=" + id + ", crimeId='" + crimeId + '\'' + ", title='" + title + '\'' +
                 ", type=" + type + ", location='" + location + '\'' + ", date='" + date + '\'' +
                 ", status='" + status + '\'' + ", xCoordinate=" + xCoordinate + ", yCoordinate=" + yCoordinate + '}';
     }

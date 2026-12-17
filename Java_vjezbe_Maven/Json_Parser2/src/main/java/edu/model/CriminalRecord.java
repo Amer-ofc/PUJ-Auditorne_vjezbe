@@ -4,7 +4,7 @@ import org.bson.types.ObjectId;
 public class CriminalRecord {
     @BsonId
     private ObjectId id;
-    private String recordID;
+    private String recordId;
     private String name;
     private String crime;
     private int sentenceYears;
@@ -16,7 +16,6 @@ public class CriminalRecord {
     public CriminalRecord (){}
     public CriminalRecord(String name, String crime,int sentenceYears,String gender, String nationality,String bailStatus, String jailTerm){
 
-        this.recordID=recordID;
         this.name=name;
         this.crime=crime;
         this.sentenceYears=sentenceYears;
@@ -26,8 +25,8 @@ public class CriminalRecord {
         this.jailTerm=jailTerm;
 
     }
-    public String getRecordID() {return recordID;}
-    public void setRecordID(String recordID) {this.recordID = recordID;}
+    public String getRecordId() {return recordId;}
+    public void setRecordId(String recordId) {this.recordId = recordId;}
     public ObjectId getId() {return id;}
     public void setId(ObjectId id) {this.id = id;}
     public String getName() {return name;}
@@ -47,7 +46,7 @@ public class CriminalRecord {
 
     @Override
     public String toString() {
-   return "User{ id "+ id + " Record id= "+ recordID + ", name'"+ name + ", crime'"+ crime +", 'sentenceYears='" + sentenceYears +
+   return "User{ id "+ id + " Record id= "+ recordId + ", name'"+ name + ", crime'"+ crime +", 'sentenceYears='" + sentenceYears +
            ",gender=" + gender + ",natonality=" + nationality + ", bailStatus=" + bailStatus + ", jailTerm='"+jailTerm+"'}";
 }
 }
